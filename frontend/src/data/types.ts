@@ -30,6 +30,15 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  entry?: EntryRow
+}
+
+// 需要额外业务参数的动作：字段名 -> 输入提示。未登记的动作直接提交。
+export type ActionParamField = {
+  field: string
+  label: string
+  placeholder?: string
+  required?: boolean
 }
 
 export type OverviewResult = {

@@ -29,3 +29,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 部分动作需要附带业务参数，例如账户证明里的已核账户、办理窗口等。
+    values: dict[str, Any] = Field(default_factory=dict)

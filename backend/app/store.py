@@ -10,10 +10,26 @@ from app.seed import SEED_ROWS
 
 
 class Store:
+    # 新增字段的默认值：旧数据/演示数据缺键时自动补齐，显式种子值优先。
+    FIELD_DEFAULTS: dict[str, dict[str, Any]] = {
+        "contract": {"已核账户": "", "账户核验状态": "待确认"},
+        "disburse": {
+            "账户核验状态": "待确认",
+            "已核账户": "",
+            "付款指令流水号": "",
+        },
+    }
+
     def __init__(self) -> None:
         self._tables: dict[str, list[dict[str, Any]]] = {
-            name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
+            name: [self._normalize(name, dict(row)) for row in rows]
+            for name, rows in SEED_ROWS.items()
         }
+
+    def _normalize(self, module: str, row: dict[str, Any]) -> dict[str, Any]:
+        for field, default in self.FIELD_DEFAULTS.get(module, {}).items():
+            row.setdefault(field, default)
+        return row
 
     def module_names(self) -> list[str]:
         return sorted(self._tables)
